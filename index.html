@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8e9e9">
+  <title>Sana bir sorum var...</title>
+  <link rel="preload" as="image" href="./images/01-shy.jpg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <main class="shell">
+    <header id="progress" class="progress" aria-label="İlerleme">
+      <div class="progress-label"><span>Sana bir sorum var...</span><span id="counter"></span></div>
+      <div id="steps" class="steps" aria-hidden="true"></div>
+    </header>
+    <article id="screen" class="card"></article>
+    <noscript>Bu hikâyeyi açmak için tarayıcında JavaScript’i etkinleştir.</noscript>
+  </main>
+  <template id="planner">
+    <form id="booking">
+      <div class="fields">
+        <fieldset class="field-group">
+          <legend>Tarih</legend>
+          <div class="date-parts">
+            <label>Gün<input required name="gun" inputmode="numeric" maxlength="2" pattern="[0-9]{1,2}" placeholder="31"></label>
+            <label><span id="booking-month-label">Ay</span>
+              <select required name="ay" aria-labelledby="booking-month-label">
+                <option value="">Ay seç</option>
+                <option value="01">Ocak</option>
+                <option value="02">Şubat</option>
+                <option value="03">Mart</option>
+                <option value="04">Nisan</option>
+                <option value="05">Mayıs</option>
+                <option value="06">Haziran</option>
+                <option value="07">Temmuz</option>
+                <option value="08">Ağustos</option>
+                <option value="09">Eylül</option>
+                <option value="10">Ekim</option>
+                <option value="11">Kasım</option>
+                <option value="12">Aralık</option>
+              </select>
+            </label>
+            <label>Yıl<input required name="yil" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="YYYY"></label>
+          </div>
+        </fieldset>
+        <fieldset class="field-group">
+          <legend>Saat (24 saat)</legend>
+          <div class="time-parts">
+            <label>Saat<input required name="saat" inputmode="numeric" maxlength="2" pattern="[0-9]{1,2}" placeholder="17"></label>
+            <label>Dakika<input required name="dakika" inputmode="numeric" maxlength="2" pattern="[0-9]{1,2}" placeholder="30"></label>
+          </div>
+        </fieldset>
+      </div>
+      <button class="primary" type="submit">Randevumuzu ayarla 💌</button>
+      <p class="small">Seçtiğin tarih ve saat bana iletilecek.</p>
+      <p class="error" role="alert"></p>
+    </form>
+  </template>
+</body>
+</html>
